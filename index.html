@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planti - Support & Legal</title>
+    <style>
+        :root {
+            --primary: #4a554a; /* 落ち着いたアースカラーのグリーングレー */
+            --dark: #2c332c;
+            --bg-color: #f4f1ea; /* グレージュがかったオフホワイト */
+            --card-bg: #faf9f6; /* 明るいシルキーなオフホワイト */
+            --accent: #78866b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #3a3a3a;
+            line-height: 1.6;
+        }
+
+        .lang-bar {
+            position: sticky;
+            top: 0;
+            background: var(--card-bg);
+            padding: 12px 20px;
+            text-align: right;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid #e8e5dd;
+        }
+
+        select {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+            color: var(--dark);
+            outline: none;
+        }
+
+        header {
+            background: var(--card-bg);
+            color: var(--dark);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e8e5dd;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            margin: 0;
+            color: #707070;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            margin-bottom: 25px;
+            border: 1px solid #e8e5dd;
+        }
+
+        h2 {
+            color: var(--dark);
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg-color);
+        }
+
+        p, li {
+            font-size: 0.95rem;
+            color: #4a4a4a;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .legal-link {
+            color: var(--accent);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .legal-link:hover {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8a8a8a;
+            font-size: 0.85rem;
+            border-top: 1px solid #e8e5dd;
+            background: var(--card-bg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="lang-bar">
+        <select id="langPicker" onchange="updateContent()">
+            <option value="en">English (US)</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
+
+    <header>
+        <h1 id="appTitle">Planti</h1>
+        <p id="appSubtitle">Support & Legal Information</p>
+    </header>
+
+    <div class="container" id="mainContent">
+        </div>
+
+    <footer>
+        <p id="copyrightLine">© 2026 TAISEI NAKATSUJI. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const data = {
+            en: {
+                subtitle: "Simple & Cozy Watering Tracker",
+                support: {
+                    t: "Support & Contact",
+                    p: "Have questions, feedback, or need support with Planti? Please feel free to reach out to us using the contact form below.",
+                    btn: "Open Support Form"
+                },
+                about: {
+                    t: "About the App",
+                    p: "\"Planti\" is a minimalist watering tracker designed to help you easily manage your plant's hydration schedule. With a single home screen featuring a charming hand-drawn Pachira plant, you can log waterings with a delightful animation, view elapsed days at a glance, and set custom reminders to ensure your green companion never goes thirsty."
+                },
+                privacy: {
+                    t: "Privacy & Data Management",
+                    p: "Your privacy is our utmost priority. Planti is designed to operate without any user account registration or cloud databases. Your plant's name, watering logs, and notification preferences are saved strictly locally on your device via iOS standard secure storage (`UserDefaults`). Your app data never leaves your device except for the advertising and diagnostic purposes detailed below."
+                },
+                admob: {
+                    t: "Information Collection & Advertisements (Google AdMob)",
+                    p1: "This application uses <strong>Google AdMob</strong> to display third-party advertisements. In order to deliver personalized ads and analyze ad performance, Google may automatically collect and process certain device information.",
+                    p2: "<strong>Data Collected by AdMob:</strong> Device identifiers (such as Apple's IDFA), advertising data, IP addresses, location data (approximate), and anonymous app usage statistics.",
+                    p3: "For more details on how Google handles your data, please refer to <a class='legal-link' href='https://policies.google.com/privacy' target='_blank'>Google's Privacy & Terms</a>.",
+                    p4: "<strong>Opt-Out Options:</strong> You can restrict personalized advertising or reset your advertising identifier directly from your iPhone's OS settings under <em>Settings > Privacy & Security > Tracking</em>."
+                },
+                collect: {
+                    t: "Local Notifications & Diagnostics",
+                    p1: "1. **Local Notifications**: When you enable watering reminders, the app schedules notifications directly on your iPhone using the iOS local notification system. This process is fully self-contained within your device and does not use any push notification servers.",
+                    p2: "2. **Diagnostic Logs**: We may utilize Apple's standard, fully anonymized crash reporting tools solely to monitor application stability and improve user experience. No personally identifiable information is ever tracked or transmitted."
+                },
+                terms: {
+                    t: "Terms of Use",
+                    p: "By downloading and using Planti, you agree to the standard terms governed by the <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' target='_blank'>Apple Standard End User License Agreement (EULA)</a>."
+                },
+                copyright: {
+                    t: "Copyright & Intellectual Property",
+                    p: "All original artwork, animations, user interface designs, and intellectual property within Planti are the exclusive property of TAISEI NAKATSUJI."
+                }
+            },
+            ja: {
+                subtitle: "シンプルで心地よいお水やり管理アプリ",
+                support: {
+                    t: "サポート・お問い合わせ",
+                    p: "Plantiに関するご質問、ご要望、不具合の報告は、以下の問い合わせフォームよりお気軽にご連絡ください。",
+                    btn: "お問い合わせフォームを開く"
+                },
+                about: {
+                    t: "アプリについて",
+                    p: "「Planti」は、大切な植物へのお水やりタイミングをシンプルに管理するためのアプリです。手書き風の温かみのあるパキラが佇むひとつのホーム画面で、お水やりの記録、経過日数の確認、配置したリマインダー通知を簡単に管理できます。"
+                },
+                privacy: {
+                    t: "データの管理について",
+                    p: "本アプリはプライバシーを最優先に設計されています。ユーザー自身が登録する植物の名前やお水やりの日時は、すべてお使いのデバイス内（`UserDefaults`）にのみ安全に保存され、ユーザーアカウントの作成やクラウドサーバーへの保存は行われません。以下に記載する広告配信および診断目的を除き、データが外部に送信されることはありません。"
+                },
+                admob: {
+                    t: "情報の収集と広告配信について（Google AdMob）",
+                    p1: "本アプリでは、第三者配信による広告サービス「<strong>Google AdMob</strong>」を利用しています。広告の最適化（パーソナライズド広告の配信）や効果測定、配信管理を目的として、Googleが自動的にユーザーの情報を取得する場合があります。",
+                    p2: "<strong>取得される主な情報:</strong> デバイス識別子（広告識別子 IDFAなど）、広告データ、IPアドレス、おおよその位置情報、およびアプリ内の操作・表示データ。",
+                    p3: "Googleが収集したデータの取り扱いに関する詳細は、同社の公式ページ <a class='legal-link' href='https://policies.google.com/privacy' target='_blank'>Googleプライバシーポリシーと規約</a> をご確認ください。",
+                    p4: "<strong>広告のオプトアウト（配信停止）について:</strong> ユーザーは、iPhoneの本体設定（<em>設定 ＞ プライバシーとセキュリティ ＞ トラッキング</em>）より、追跡の許可・拒否、または広告識別子のリセットをいつでも行うことができます。"
+                },
+                collect: {
+                    t: "ローカル通知とアプリの診断機能について",
+                    p1: "1. **ローカル通知の利用**: アプリ内で設定されるお水やりのリマインダー通知は、iOS標準の「ローカル通知」の仕組みを使用しています。これはデバイス内部だけで完結して処理されるため、外部のプッシュ通知サーバー等へデータが送られることはありません。",
+                    p2: "2. **診断ログ**: アプリのクラッシュ防止および安定性向上のため、Appleが提供する標準のアナリティクスシステムを介して、個人を特定できない匿名のクラッシュログ・利用統計のみを収集する場合があります。"
+                },
+                terms: {
+                    t: "利用規約",
+                    p: "本アプリの使用には、Appleが定める<a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' target='_blank'>標準の製品エンドユーザライセンス契約（EULA）</a>が適用されます。"
+                },
+                copyright: {
+                    t: "著作権について",
+                    p: "「Planti」に含まれる独自のイラスト、アニメーション、デザイン、UI、および知的財産に関するすべての権利は、TAISEI NAKATSUJIに帰属します。"
+                }
+            }
+        };
+
+        function updateContent() {
+            const lang = document.getElementById('langPicker').value;
+            const content = data[lang] || data['en'];
+
+            const html = `
+        <section>
+            <h2>${content.about.t}</h2>
+            <p>${content.about.p}</p>
+        </section>
+
+        <section>
+            <h2>${content.support.t}</h2>
+            <p>${content.support.p}</p>
+            <a href="https://forms.gle/C2GfNiNJwJ1UobZs6" class="btn" target="_blank">${content.support.btn}</a>
+        </section>
+
+        <section>
+            <h2>${content.privacy.t}</h2>
+            <p>${content.privacy.p}</p>
+        </section>
+
+        <section>
+            <h2>${content.admob.t}</h2>
+            <p>${content.admob.p1}</p>
+            <p>${content.admob.p2}</p>
+            <p>${content.admob.p3}</p>
+            <p>${content.admob.p4}</p>
+        </section>
+
+        <section>
+            <h2>${content.collect.t}</h2>
+            <p>${content.collect.p1}</p>
+            <p>${content.collect.p2}</p>
+        </section>
+
+        <section>
+            <h2>${content.terms.t}</h2>
+            <p>${content.terms.p}</p>
+        </section>
+
+        <section>
+            <h2>${content.copyright.t}</h2>
+            <p>${content.copyright.p}</p>
+        </section>
+    `;
+
+            document.getElementById('appSubtitle').innerText = content.subtitle;
+            document.getElementById('mainContent').innerHTML = html;
+        }
+
+        window.onload = updateContent;
+    </script>
+
+</body>
+
+</html>
